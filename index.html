@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daylight — an adaptive task deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span><span>daylight</span></div>
+        <nav class="nav-tabs" aria-label="Main navigation">
+          <button class="nav-tab active" data-view="now"><span>◒</span> Now</button>
+          <button class="nav-tab" data-view="today"><span>☷</span> Today</button>
+          <button class="nav-tab" data-view="deck"><span>♢</span> Deck <b id="deck-count">0</b></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card"><span class="streak-icon">☼</span><div><strong id="streak">3 day rhythm</strong><small>Small steps count.</small></div></div>
+          <button class="settings-btn" id="reset-demo">↻ Reset demo data</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div class="date-block"><p id="greeting">Good morning, Alex</p><h1 id="page-title">Your next best thing</h1></div>
+          <div class="top-actions"><span class="energy-pill" id="energy-label">Energy: steady</span><button class="avatar">A</button></div>
+        </header>
+
+        <div class="view view-now active" id="view-now">
+          <section class="hero-grid">
+            <div class="next-panel">
+              <div class="eyebrow"><span class="live-dot"></span> Suggested next</div>
+              <div id="next-card" class="next-card"></div>
+              <div class="next-actions"><button class="primary-btn" id="start-next">Start this</button><button class="quiet-btn" id="shuffle-next">Show another</button></div>
+              <p class="why" id="why-text"></p>
+            </div>
+            <div class="rhythm-panel">
+              <div class="section-kicker">TODAY'S RHYTHM <button class="icon-btn" id="energy-btn" title="Change energy">☼</button></div>
+              <div class="rhythm-bar"><span class="done-segment"></span><span class="current-segment"></span><span class="open-segment"></span></div>
+              <div class="rhythm-meta"><span><strong id="done-count">0</strong> done</span><span><strong id="minutes-count">0m</strong> planned</span><span><strong id="open-count">0</strong> open</span></div>
+              <div class="mini-note"><span>✦</span><p><strong>Room to adapt</strong><br><span id="buffer-copy">You have a little buffer for the unexpected.</span></p></div>
+            </div>
+          </section>
+
+          <section class="quick-capture">
+            <div class="capture-icon">＋</div><input id="task-input" placeholder="Add anything — a must-do, a maybe, or a dream…" autocomplete="off" /><select id="task-kind" aria-label="Task type"><option value="must">Must do</option><option value="should">Should do</option><option value="want">Want to</option></select><button class="add-btn" id="add-task">Add</button>
+          </section>
+
+          <section class="section-head"><div><span class="section-kicker">UP NEXT</span><h2>A gentle runway</h2></div><button class="text-btn" data-view-target="today">See full day →</button></section>
+          <div class="up-next-list" id="up-next-list"></div>
+        </div>
+
+        <div class="view" id="view-today">
+          <section class="view-heading"><div><span class="section-kicker">THURSDAY, DECEMBER 3</span><h2>Today, with room to breathe</h2><p>Fixed things stay fixed. Everything else can move.</p></div><button class="outline-btn" id="replan-btn">↻ Replan around now</button></section>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div class="view" id="view-deck">
+          <section class="view-heading deck-heading"><div><span class="section-kicker">YOUR DAILY DECK</span><h2>Choose your next card</h2><p>Swipe the card, or use the buttons below. No perfect run required.</p></div><div class="deck-stat"><strong id="deck-progress">0 / 0</strong><span>cards moved</span></div></section>
+          <div class="deck-layout"><div class="deck-stage" id="deck-stage"></div><div class="deck-help"><div class="gesture-row"><span class="gesture-chip down">↓</span><div><strong>Not right now</strong><small>Move it out of the way</small></div></div><div class="gesture-row"><span class="gesture-chip right">→</span><div><strong>I'm on it</strong><small>Start a focused block</small></div></div><div class="gesture-row"><span class="gesture-chip left">←</span><div><strong>Done</strong><small>Give yourself the point</small></div></div><div class="gesture-row"><span class="gesture-chip up">↑</span><div><strong>Background</strong><small>Keep it visible while you multitask</small></div></div></div></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="task-dialog"><form method="dialog" id="task-form"><div class="dialog-head"><div><span class="section-kicker">TASK DETAILS</span><h3 id="dialog-title">Edit task</h3></div><button class="icon-btn" value="cancel">×</button></div><label>What is it? <input id="edit-title" required /></label><div class="form-row"><label>Type<select id="edit-kind"><option value="must">Must do</option><option value="should">Should do</option><option value="want">Want to</option></select></label><label>Time<select id="edit-duration"><option value="10">10 min</option><option value="25">25 min</option><option value="45">45 min</option><option value="90">90 min</option></select></label></div><label>Energy needed<select id="edit-energy"><option value="low">Low</option><option value="steady">Steady</option><option value="high">High</option></select></label><div class="dialog-actions"><button class="danger-btn" type="button" id="delete-task">Delete</button><button class="primary-btn" value="default">Save changes</button></div></form></dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
